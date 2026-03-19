@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<meta name="theme-color" content="#1a4a1a"/>
+<title>Khan Veg Farm 🌿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{
+  --gd:#1a4a1a;--gm:#2d7a2d;--gl:#4caf50;
+  --am:#f59e0b;--cream:#fdf8f0;--td:#1c1c1c;
+  --tm:#6b6b6b;--cb:#fff;--bb:#e8f5e9;
+  --tractor:#d97706;--tractor-bg:#fef3c7;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--td);min-height:100vh;overscroll-behavior-y:contain;}
+h1,h2,.serif{font-family:'Playfair Display',serif;}
+
+/* ─ SCREENS ──────────────────────────────────────────── */
+.screen{display:none;}
+.screen.slide-in{animation:slideIn .35s cubic-bezier(.4,0,.2,1) both;}
+@keyframes slideIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* ─ LANDING ──────────────────────────────────────────── */
+#landing{
+  background:linear-gradient(160deg,var(--gd) 0%,var(--gm) 55%,#4caf50 100%);
+  color:#fff;text-align:center;position:relative;overflow:hidden;
+  /* transition for collapse */
+  transition:padding .4s cubic-bezier(.4,0,.2,1), min-height .4s cubic-bezier(.4,0,.2,1);
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:2rem 1.25rem 2.5rem;
+}
+#landing::before{content:'';position:absolute;inset:0;opacity:.06;
+  background:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);
+  background-size:20px 20px;pointer-events:none;}
+#landing>*{position:relative;z-index:1;}
+
+/* ── Collapsed landing (mini sticky header) ── */
+#landing.collapsed{
+  min-height:0;
+  padding:.55rem 1rem;
+  flex-direction:row;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;top:0;z-index:300;
+  box-shadow:0 2px 12px rgba(0,0,0,.28);
+}
+/* hide big content when collapsed */
+#landing.collapsed .land-body{ display:none; }
+/* mini brand shown only when collapsed */
+#landing .land-mini{ display:none; align-items:center; gap:.55rem; }
+#landing.collapsed .land-mini{ display:flex; }
+#landing.collapsed .land-mini .mini-logo{ font-size:1.4rem; }
+#landing.collapsed .land-mini .mini-name{ font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; line-height:1; }
+#landing.collapsed .land-mini .mini-sub{ font-size:.62rem; opacity:.65; }
+.home-expand-btn{
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+  border-radius:9px;padding:.38rem .7rem;color:#fff;font-size:.75rem;font-weight:600;
+  cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;
+  display:none;
+}
+#landing.collapsed .home-expand-btn{ display:block; }
+
+/* animate the big body in/out */
+#landing .land-body{
+  display:flex;flex-direction:column;align-items:center;
+  transition:opacity .3s ease, transform .3s ease;
+  opacity:1; transform:translateY(0);
+  width:100%;
+}
+
+.logo-bounce{font-size:4rem;animation:bob 2.8s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.land-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,8vw,3rem);font-weight:900;line-height:1.1;margin:.35rem 0 .4rem;}
+.land-sub{font-size:clamp(.82rem,3.5vw,1rem);opacity:.82;line-height:1.5;margin-bottom:.5rem;}
+.lbadges{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin:1rem 0 1.8rem;}
+.lbadge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:.28rem .78rem;font-size:.72rem;font-weight:600;}
+.role-label{font-size:.85rem;opacity:.68;margin-bottom:.75rem;}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;width:100%;max-width:360px;margin-bottom:1rem;}
+.rc{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.24);border-radius:20px;
+    padding:1.5rem .9rem 1.3rem;cursor:pointer;transition:transform .18s,background .15s;
+    display:flex;flex-direction:column;align-items:center;gap:.5rem;}
+.rc:active{transform:scale(.95);}
+.rc.amber{border-color:var(--am);background:rgba(245,158,11,.18);}
+.rc.tractor{border-color:var(--tractor);background:rgba(217,119,6,.18);}
+.rc-icon{font-size:2.5rem;}
+.rc-title{font-size:.98rem;font-weight:700;}
+.rc-desc{font-size:.7rem;opacity:.76;text-align:center;line-height:1.35;}
+.land-links{display:flex;gap:1.2rem;margin-top:.8rem;}
+.land-link{color:rgba(255,255,255,.55);font-size:.7rem;text-decoration:underline;cursor:pointer;}
+.land-footer{font-size:.68rem;opacity:.5;margin-top:.5rem;}
+
+/* ─ TOPBAR ────────────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:200;background:var(--gd);box-shadow:0 2px 12px rgba(0,0,0,.25);}
+.tb-inner{display:flex;align-items:center;justify-content:space-between;padding:.68rem 1rem;}
+.tb-brand{display:flex;align-items:center;gap:.5rem;}
+.tb-name{color:#fff;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;line-height:1.1;}
+.tb-sub{color:rgba(255,255,255,.55);font-size:.64rem;}
+.back-btn{background:rgba(255,255,255,.12);border:none;border-radius:9px;padding:.38rem .62rem;cursor:pointer;color:#fff;font-size:.76rem;font-weight:600;font-family:'DM Sans',sans-serif;}
+.tabs{display:flex;border-top:1px solid rgba(255,255,255,.1);}
+.tbtn{flex:1;padding:.55rem 0;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:600;border:none;background:transparent;color:rgba(255,255,255,.55);cursor:pointer;border-bottom:3px solid transparent;transition:all .18s;text-transform:uppercase;letter-spacing:.04em;}
+.tbtn.active{color:#fff;border-bottom-color:var(--am);}
+.tbtn.tractor-tab.active{border-bottom-color:var(--tractor);}
+
+/* ─ DELIVERY BANNER ───────────────────────────────────── */
+.dlv{background:var(--am);color:var(--gd);font-weight:600;font-size:.76rem;text-align:center;padding:.45rem 1rem;}
+
+/* ─ PANELS ────────────────────────────────────────────── */
+.panel{display:none;padding:.9rem .95rem 5.5rem;max-width:640px;margin:0 auto;}
+.panel.active{display:block;}
+
+/* ─ SECTION TITLE ─────────────────────────────────────── */
+.stitle{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:var(--gd);margin-bottom:.8rem;}
+
+/* ─ PRODUCE GRID ──────────────────────────────────────── */
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;}
+.pcard{background:var(--cb);border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,.07);overflow:hidden;display:flex;flex-direction:column;border:1px solid #f0ede6;}
+.pcard:active{transform:scale(.97);}
+.pc-em{font-size:2.7rem;text-align:center;padding:.8rem .5rem .35rem;background:var(--bb);}
+.pc-body{padding:.72rem .82rem .82rem;flex:1;display:flex;flex-direction:column;gap:.22rem;}
+.pc-name{font-family:'Playfair Display',serif;font-size:.98rem;font-weight:700;}
+.pc-seller{font-size:.68rem;color:var(--tm);}
+.pc-price{font-size:1.2rem;font-weight:700;color:var(--gm);}
+.pc-per{font-size:.66rem;color:var(--tm);}
+.pc-qty{font-size:.7rem;color:var(--tm);}
+.tag{font-size:.65rem;display:inline-block;padding:.14rem .45rem;border-radius:20px;font-weight:600;}
+.tag-green{background:var(--bb);color:var(--gd);}
+.tag-amber{background:#fff3cd;color:#7d5f00;}
+.tag-blue{background:#e3f2fd;color:#1565c0;}
+.tag-red{background:#fce4ec;color:#c62828;}
+.add-btn{margin-top:.5rem;background:var(--gd);color:#fff;border:none;border-radius:9px;padding:.5rem;font-size:.8rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;width:100%;transition:background .15s;}
+.add-btn:active{background:var(--gm);}
+.add-btn.in-cart{background:var(--am);color:var(--gd);}
+.report-link{font-size:.65rem;color:#c62828;cursor:pointer;text-align:right;margin-top:.2rem;background:none;border:none;font-family:'DM Sans',sans-serif;width:100%;}
+
+/* ─ SKELETON ──────────────────────────────────────────── */
+.sk{background:linear-gradient(90deg,#e8f5e9 25%,#d4ecd4 50%,#e8f5e9 75%);background-size:200% 100%;animation:shim 1.4s infinite;border-radius:12px;}
+@keyframes shim{to{background-position:-200% 0;}}
+
+/* ─ CART ──────────────────────────────────────────────── */
+#cart-badge{background:var(--am);color:var(--gd);font-size:.64rem;font-weight:700;border-radius:99px;padding:.06rem .3rem;position:absolute;top:-.2rem;right:-.28rem;}
+#cart-panel-box{background:var(--cb);border-radius:15px;box-shadow:0 2px 12px rgba(0,0,0,.08);padding:.85rem;margin-bottom:.85rem;border:1px solid #f0ede6;}
+.ci{display:flex;align-items:center;gap:.55rem;padding:.48rem 0;border-bottom:1px solid #f0ede6;}
+.ci:last-child{border-bottom:none;}
+.ci-em{font-size:1.4rem;}
+.ci-name{flex:1;font-weight:500;font-size:.83rem;}
+.qctrl{display:flex;align-items:center;gap:.28rem;}
+.qbtn{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--gl);background:transparent;font-size:.88rem;font-weight:700;color:var(--gd);cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.qnum{font-weight:600;min-width:.95rem;text-align:center;font-size:.83rem;}
+.ci-pr{font-weight:700;font-size:.83rem;color:var(--gm);min-width:2.8rem;text-align:right;}
+
+/* ─ FORMS ─────────────────────────────────────────────── */
+.fg{display:flex;flex-direction:column;gap:.28rem;margin-bottom:.82rem;}
+label{font-size:.76rem;font-weight:600;color:var(--gd);}
+input,select,textarea{border:1.5px solid #d4e4d4;border-radius:10px;padding:.65rem;font-size:.9rem;font-family:'DM Sans',sans-serif;background:#fff;color:var(--td);outline:none;transition:border-color .15s;width:100%;}
+input:focus,select:focus,textarea:focus{border-color:var(--gm);}
+.sbtn{background:var(--gd);color:#fff;border:none;border-radius:12px;padding:.8rem;font-size:.93rem;font-weight:700;cursor:pointer;width:100%;transition:background .15s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:.45rem;}
+.sbtn:active{background:var(--gm);}
+.sbtn:disabled{opacity:.6;cursor:not-allowed;}
+.sbtn.am{background:var(--am);color:var(--gd);}
+.sbtn.tractor-btn{background:var(--tractor);color:#fff;}
+.sbtn.red{background:#c62828;color:#fff;}
+
+/* ─ INFO BOXES ────────────────────────────────────────── */
+.ibox{border-radius:10px;padding:.68rem .9rem;font-size:.76rem;margin-bottom:.85rem;border-left:4px solid;}
+.ibox.amber{background:#fff3cd;color:#7d5f00;border-color:var(--am);}
+.ibox.green{background:var(--bb);color:var(--gd);border-color:var(--gm);}
+.ibox.red{background:#fce4ec;color:#c62828;border-color:#e53935;}
+.ibox.blue{background:#e3f2fd;color:#1565c0;border-color:#1e88e5;}
+
+/* ─ CHIPS ──────────────────────────────────────────────── */
+.chips{display:flex;gap:.42rem;flex-wrap:wrap;margin-bottom:.85rem;}
+.chip{background:var(--bb);border-radius:99px;padding:.26rem .65rem;font-size:.7rem;font-weight:600;color:var(--gd);}
+
+/* ─ SBOX (summary) ────────────────────────────────────── */
+.sbox{background:var(--bb);border-radius:12px;padding:.78rem .9rem;margin-bottom:.85rem;border-left:4px solid var(--gm);font-size:.82rem;}
+.sbox .stot{font-size:1.1rem;font-weight:700;color:var(--gd);}
+
+/* ─ EMPTY ──────────────────────────────────────────────── */
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--tm);}
+.empty .ei{font-size:3rem;margin-bottom:.5rem;}
+
+/* ─ SUCCESS ────────────────────────────────────────────── */
+#success-screen{display:none;text-align:center;padding:2rem 1rem 4rem;}
+#success-screen.show{display:block;}
+
+/* ─ SELLER LISTING CARD ───────────────────────────────── */
+.mlcard{background:var(--cb);border-radius:13px;border:1px solid #e0ede0;padding:.75rem .85rem;display:flex;align-items:center;gap:.65rem;margin-bottom:.65rem;box-shadow:0 1px 5px rgba(0,0,0,.05);}
+.ml-em{font-size:1.65rem;}
+.ml-info{flex:1;}
+.ml-name{font-weight:700;font-size:.88rem;}
+.ml-meta{font-size:.7rem;color:var(--tm);}
+.ml-pr{font-weight:700;color:var(--gm);font-size:.97rem;}
+.delbtn{background:none;border:1.5px solid #ffcdd2;border-radius:7px;padding:.25rem .5rem;color:#c62828;font-size:.72rem;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:.22rem;}
+
+/* ─ TRACTOR CARD ──────────────────────────────────────── */
+.tcard{background:var(--cb);border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,.07);overflow:hidden;margin-bottom:.75rem;border:1px solid #fde68a;}
+.tcard-img{width:100%;height:140px;object-fit:cover;background:var(--tractor-bg);display:flex;align-items:center;justify-content:center;font-size:4rem;}
+.tcard-body{padding:.8rem .9rem .9rem;}
+.tcard-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;}
+.tcard-meta{font-size:.76rem;color:var(--tm);margin:.18rem 0;}
+.tcard-price{font-size:1.1rem;font-weight:700;color:var(--tractor);}
+.call-btn{width:100%;background:var(--tractor);color:#fff;border:none;border-radius:9px;padding:.55rem;font-size:.85rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:.6rem;}
+
+/* ─ LEGAL PAGE ────────────────────────────────────────── */
+#legal-screen .legal-content{padding:1rem 1rem 5rem;max-width:640px;margin:0 auto;}
+.legal-content h2{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gd);margin:1.2rem 0 .4rem;}
+.legal-content p,.legal-content li{font-size:.83rem;line-height:1.7;color:#333;margin-bottom:.5rem;}
+.legal-content ul{padding-left:1.2rem;}
+.legal-content li{list-style:disc;}
+.legal-tabs{display:flex;background:var(--bb);border-radius:12px;padding:.25rem;gap:.25rem;margin-bottom:1rem;}
+.ltab{flex:1;text-align:center;padding:.45rem .3rem;border-radius:9px;font-size:.74rem;font-weight:600;cursor:pointer;color:var(--tm);border:none;background:transparent;font-family:'DM Sans',sans-serif;}
+.ltab.active{background:var(--gd);color:#fff;}
+
+/* ─ REPORT MODAL ──────────────────────────────────────── */
+#report-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;display:none;align-items:flex-end;justify-content:center;}
+#report-modal.open{display:flex;}
+.modal-sheet{background:#fff;border-radius:20px 20px 0 0;padding:1.5rem 1.25rem 2rem;width:100%;max-width:520px;}
+.modal-handle{width:40px;height:4px;background:#ddd;border-radius:2px;margin:0 auto 1.2rem;}
+
+/* ─ TOAST ──────────────────────────────────────────────── */
+#toast{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gd);color:#fff;padding:.62rem 1.25rem;border-radius:99px;font-size:.81rem;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.2);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap;z-index:9999;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ─ SPINNER ────────────────────────────────────────────── */
+.spin{width:19px;height:19px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block;}
+@keyframes sp{to{transform:rotate(360deg);}}
+.spin.dark{border-color:rgba(0,0,0,.2);border-top-color:var(--gd);}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ LANDING ════════════════════════════ -->
+<div id="landing">
+
+  <!-- Mini strip shown only when collapsed -->
+  <div class="land-mini">
+    <span class="mini-logo">🌿</span>
+    <div>
+      <div class="mini-name">Khan Veg Farm</div>
+      <div class="mini-sub" id="mini-mode-label">Home</div>
+    </div>
+  </div>
+  <button class="home-expand-btn" onclick="goHome()">⬅ Change Mode</button>
+
+  <!-- Full landing content -->
+  <div class="land-body">
+    <div class="logo-bounce">🌿</div>
+    <h1 class="land-title">Khan Veg Farm</h1>
+    <p class="land-sub">Farm-fresh produce, directly to your door.<br/>Zero commission for every seller.</p>
+    <div class="lbadges">
+      <div class="lbadge">🌿 100% Fresh</div>
+      <div class="lbadge">🚐 10km Delivery</div>
+      <div class="lbadge">💵 Cash on Delivery</div>
+      <div class="lbadge">🚫 Zero Commission</div>
+    </div>
+    <p class="role-label">I want to…</p>
+    <div class="role-grid">
+      <div class="rc amber" onclick="enterAs('buyer')">
+        <div class="rc-icon">🛒</div>
+        <div class="rc-title">Buy</div>
+        <div class="rc-desc">Browse & order fresh produce</div>
+      </div>
+      <div class="rc" onclick="enterAs('seller')">
+        <div class="rc-icon">🌾</div>
+        <div class="rc-title">Sell</div>
+        <div class="rc-desc">List my items, zero commission</div>
+      </div>
+      <div class="rc tractor" onclick="goScreen('tractor-screen','🚜 Tractor')" style="grid-column:span 2;">
+        <div class="rc-icon">🚜</div>
+        <div class="rc-title">Tractor Lagbe / Tractor Owner</div>
+        <div class="rc-desc">Find a tractor for hire · Or list your tractor</div>
+      </div>
+    </div>
+    <div class="land-links">
+      <span class="land-link" onclick="openLegal('terms')">Terms of Use</span>
+      <span class="land-link" onclick="openLegal('privacy')">Privacy Policy</span>
+      <span class="land-link" onclick="openLegal('disclaimer')">Disclaimer</span>
+    </div>
+    <div class="land-footer">⚡ Order before 8 PM → Next Morning Delivery</div>
+  </div>
+</div>
+
+<!-- ══════════════════ BUYER SCREEN ══════════════════════ -->
+<div id="buyer-screen" class="screen" style="display:none;">
+  <div class="topbar">
+    <div class="tb-inner">
+      <div class="tb-brand">
+        <span style="font-size:1.3rem;">🌿</span>
+        <div><div class="tb-name">Khan Veg Farm</div><div class="tb-sub">Buyer Mode</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.5rem;">
+        <button onclick="showPanel('b','cart')" style="position:relative;background:rgba(255,255,255,.12);border:none;border-radius:10px;padding:.4rem .6rem;cursor:pointer;color:#fff;font-size:1.1rem;">
+          🛒 <span id="cart-badge" style="display:none;">0</span>
+        </button>
+        <button class="back-btn" onclick="goHome()">⬅ Home</button>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tbtn active" onclick="showPanel('b','market')" id="btab-market">🥦 Market</button>
+      <button class="tbtn" onclick="showPanel('b','cart')" id="btab-cart">🛒 Cart</button>
+    </div>
+  </div>
+  <div class="dlv">⚡ Order before 8 PM → Next Morning Delivery &nbsp;|&nbsp; 💵 COD &nbsp;|&nbsp; 🚐 10km</div>
+
+  <!-- MARKET -->
+  <div class="panel active" id="bpanel-market">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.82rem;">
+      <div class="stitle" style="margin-bottom:0;">Today's Picks</div>
+      <button onclick="loadProduce()" style="background:var(--bb);border:none;border-radius:8px;padding:.3rem .62rem;font-size:.7rem;font-weight:600;color:var(--gd);cursor:pointer;">🔄 Refresh</button>
+    </div>
+    <div id="skeleton-grid" class="pgrid">
+      <div class="sk" style="height:200px;"></div><div class="sk" style="height:200px;"></div>
+      <div class="sk" style="height:200px;"></div><div class="sk" style="height:200px;"></div>
+    </div>
+    <div id="produce-grid" class="pgrid" style="display:none;"></div>
+    <div id="produce-empty" class="empty" style="display:none;"><div class="ei">🌱</div><p>No produce yet. Check back soon!</p></div>
+  </div>
+
+  <!-- CART -->
+  <div class="panel" id="bpanel-cart">
+    <div class="stitle">Your Cart</div>
+    <div id="cart-empty" class="empty">
+      <div class="ei">🛒</div><p>Your cart is empty.</p>
+      <button onclick="showPanel('b','market')" class="sbtn" style="max-width:175px;margin:.65rem auto 0;">Browse Market</button>
+    </div>
+    <div id="cart-content" style="display:none;">
+      <div id="cart-panel-box"><div id="cart-items-list"></div></div>
+      <div class="sbox">
+        <div>Subtotal: <span id="cart-subtotal" class="stot">৳0</span></div>
+        <div style="margin-top:.18rem;font-size:.72rem;color:var(--tm);">Delivery charge shown at checkout.</div>
+        <div style="margin-top:.38rem;font-size:.74rem;font-weight:600;color:#7d5f00;">💵 Cash on Delivery only</div>
+      </div>
+      <div class="stitle" style="font-size:1.05rem;">Delivery Details</div>
+      <div id="checkout-wrap">
+        <div class="fg"><label>Full Name *</label><input id="c-name" type="text" placeholder="e.g. Rahim Uddin" autocomplete="name"/></div>
+        <div class="fg"><label>Phone Number *</label><input id="c-phone" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel"/></div>
+        <div class="fg"><label>Delivery Address * <span style="font-weight:400;color:var(--tm);">(within 10km)</span></label><textarea id="c-address" rows="2" placeholder="House, Road, Area..."></textarea></div>
+        <div class="fg">
+          <label>Preferred Delivery Slot *</label>
+          <select id="c-slot">
+            <option value="">— Select slot —</option>
+            <option value="Morning 7-10am">🌅 Morning (7am–10am)</option>
+            <option value="Afternoon 12-3pm">☀️ Afternoon (12pm–3pm)</option>
+            <option value="Evening 5-8pm">🌆 Evening (5pm–8pm)</option>
+          </select>
+        </div>
+        <div class="fg"><label>Note <span style="font-weight:400;color:var(--tm);">(optional)</span></label><input id="c-note" type="text" placeholder="Gate code, landmark..."/></div>
+
+        <!-- DELIVERY COST CALCULATOR -->
+        <div style="background:#fff;border:1.5px solid #d4e4d4;border-radius:12px;padding:.85rem;margin-bottom:.85rem;">
+          <div style="font-size:.82rem;font-weight:700;color:var(--gd);margin-bottom:.6rem;">🚐 Estimated Delivery Cost</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.6rem;">
+            <div class="fg" style="margin-bottom:0;"><label>Distance (km)</label><input id="dlv-km" type="number" placeholder="e.g. 5" min="1" max="10" oninput="calcDelivery()"/></div>
+            <div class="fg" style="margin-bottom:0;"><label>Total Weight (kg)</label><input id="dlv-kg" type="number" placeholder="e.g. 20" min="1" oninput="calcDelivery()"/></div>
+          </div>
+          <div id="dlv-estimate" style="background:var(--bb);border-radius:8px;padding:.55rem .75rem;font-size:.82rem;font-weight:600;color:var(--gd);display:none;"></div>
+          <div style="font-size:.68rem;color:var(--tm);margin-top:.35rem;">Estimate only. Final charge confirmed by operator.</div>
+        </div>
+
+        <div class="ibox amber">⚡ <strong>Next Day Delivery:</strong> Orders before <strong>8 PM</strong> delivered tomorrow morning.</div>
+        <button class="sbtn" id="place-order-btn" onclick="placeOrder()">
+          <span id="order-btn-text">Place Order (COD) 🚐</span>
+          <span id="order-spinner" style="display:none;"><span class="spin"></span></span>
+        </button>
+      </div>
+
+      <div id="success-screen">
+        <div style="font-size:3.8rem;">🎉</div>
+        <h2 style="font-family:'Playfair Display',serif;color:var(--gd);font-size:1.4rem;margin:.5rem 0 .3rem;">Order Placed!</h2>
+        <p style="color:var(--tm);font-size:.85rem;margin-bottom:1rem;">We'll confirm by phone & deliver fresh.</p>
+        <div style="background:var(--bb);border-radius:12px;padding:.85rem;text-align:left;margin-bottom:1rem;">
+          <div style="font-size:.72rem;color:var(--tm);">Order Reference</div>
+          <div id="order-ref" style="font-size:1rem;font-weight:700;color:var(--gd);font-family:monospace;"></div>
+        </div>
+        <button class="sbtn" onclick="resetOrder()">Continue Shopping 🥬</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ SELLER SCREEN ═════════════════════ -->
+<div id="seller-screen" class="screen" style="display:none;">
+  <div class="topbar">
+    <div class="tb-inner">
+      <div class="tb-brand">
+        <span style="font-size:1.3rem;">🌾</span>
+        <div><div class="tb-name">Khan Veg Farm</div><div class="tb-sub">Seller Dashboard</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.5rem;">
+        <span id="seller-tag" style="color:rgba(255,255,255,.7);font-size:.7rem;"></span>
+        <button class="back-btn" onclick="goHome()">⬅ Home</button>
+      </div>
+    </div>
+    <div class="tabs" id="seller-tabs" style="display:none;">
+      <button class="tbtn active" onclick="showPanel('s','list')" id="stab-list">📋 Listings</button>
+      <button class="tbtn" onclick="showPanel('s','add')" id="stab-add">➕ Add Item</button>
+    </div>
+  </div>
+
+  <!-- SELLER GATE -->
+  <div id="seller-gate" style="padding:1.4rem 1.15rem 4rem;max-width:480px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:1.3rem;">
+      <div style="font-size:2.8rem;">🌾</div>
+      <div class="stitle" style="margin-bottom:.2rem;">Seller Portal</div>
+      <p style="font-size:.8rem;color:var(--tm);">List anything. Sell directly. Zero commission.</p>
+    </div>
+    <div class="chips">
+      <div class="chip">🚫 Zero Commission</div>
+      <div class="chip">💵 COD</div>
+      <div class="chip">🚐 We Deliver</div>
+      <div class="chip">✅ Open to All</div>
+    </div>
+    <div class="ibox amber">ℹ️ Anyone can register and list items. All listings are subject to our <span style="text-decoration:underline;cursor:pointer;" onclick="openLegal('terms')">Terms of Use</span>. Misuse can be reported and accounts may be removed.</div>
+    <div class="fg"><label>Your Phone Number *</label><input id="s-phone" type="tel" placeholder="01XXXXXXXXX" autocomplete="tel"/></div>
+    <div class="fg"><label>Your Name *</label><input id="s-sname" type="text" placeholder="e.g. Khan Saheb" autocomplete="name"/></div>
+    <div class="fg"><label>Farm / Shop Name *</label><input id="s-shop" type="text" placeholder="e.g. Khan Family Farm"/></div>
+    <button class="sbtn am" id="seller-reg-btn" onclick="registerSeller()">
+      <span id="sreg-text">Enter Dashboard 🌾</span>
+      <span id="sreg-sp" style="display:none;"><span class="spin dark"></span></span>
+    </button>
+    <p style="font-size:.7rem;color:var(--tm);text-align:center;margin-top:.65rem;">By registering you agree to our <span style="text-decoration:underline;cursor:pointer;color:var(--gd);" onclick="openLegal('terms')">Terms</span> & <span style="text-decoration:underline;cursor:pointer;color:var(--gd);" onclick="openLegal('privacy')">Privacy Policy</span>.</p>
+  </div>
+
+  <!-- SELLER DASHBOARD -->
+  <div id="seller-dashboard" style="display:none;">
+    <div class="panel active" id="spanel-list">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.82rem;">
+        <div class="stitle" style="margin-bottom:0;">My Listings</div>
+        <button onclick="showPanel('s','add')" class="sbtn" style="width:auto;padding:.38rem .8rem;font-size:.76rem;border-radius:8px;">+ Add</button>
+      </div>
+      <div id="my-listings-list"></div>
+      <div id="my-listings-empty" class="empty" style="display:none;"><div class="ei">📦</div><p>No listings yet.</p><button onclick="showPanel('s','add')" class="sbtn" style="max-width:170px;margin:.65rem auto 0;">Add Item</button></div>
+    </div>
+
+    <div class="panel" id="spanel-add">
+      <div class="stitle">List a New Item</div>
+      <div class="fg"><label>Item Name *</label><input id="f-produce" type="text" placeholder="e.g. Red Tomato, Hilsa Fish, Eggs"/></div>
+      <div class="fg">
+        <label>Category *</label>
+        <select id="f-category">
+          <option value="">— Select —</option>
+          <option>🥦 Vegetables</option><option>🍎 Fruits</option>
+          <option>🐟 Fish</option><option>🥩 Meat</option>
+          <option>🥚 Dairy & Eggs</option><option>🌿 Herbs & Spices</option>
+          <option>🌾 Grains & Pulses</option><option>📦 Other</option>
+        </select>
+      </div>
+      <div class="fg"><label>Item Emoji *</label><input id="f-emoji" type="text" placeholder="e.g. 🍅" maxlength="4"/></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.65rem;">
+        <div class="fg"><label>Price (৳) *</label><input id="f-price" type="number" placeholder="60" min="1"/></div>
+        <div class="fg"><label>Per</label><select id="f-unit"><option value="kg">per KG</option><option value="piece">per Piece</option><option value="dozen">per Dozen</option><option value="bundle">per Bundle</option><option value="litre">per Litre</option></select></div>
+      </div>
+      <div class="fg"><label>Quantity Available *</label><input id="f-qty" type="number" placeholder="50" min="1"/></div>
+      <div class="fg"><label>Available From *</label><input id="f-harvest" type="date"/></div>
+      <div class="fg"><label>Description <span style="font-weight:400;color:var(--tm);">(optional)</span></label><input id="f-desc" type="text" placeholder="e.g. Organic, sun-ripened"/></div>
+
+      <!-- SELLER DELIVERY OPTIONS -->
+      <div style="background:#fff;border:1.5px solid #d4e4d4;border-radius:12px;padding:.85rem;margin-bottom:.85rem;">
+        <div style="font-size:.82rem;font-weight:700;color:var(--gd);margin-bottom:.5rem;">🚐 Your Delivery Option</div>
+        <div class="fg" style="margin-bottom:.5rem;">
+          <label>How do you want to deliver?</label>
+          <select id="f-delivery-type" onchange="toggleSellerDelivery()">
+            <option value="platform">Use Khan Veg Farm delivery service</option>
+            <option value="self">I will deliver myself (set my own cost)</option>
+            <option value="both">Offer both options</option>
+          </select>
+        </div>
+        <div id="self-delivery-cost" style="display:none;">
+          <div class="fg" style="margin-bottom:0;"><label>Your Delivery Charge (৳)</label><input id="f-dlv-cost" type="number" placeholder="e.g. 50" min="0"/></div>
+          <div style="font-size:.68rem;color:var(--tm);margin-top:.3rem;">This will be shown to buyers on your listing.</div>
+        </div>
+      </div>
+
+      <div class="ibox amber">💵 Payment is Cash on Delivery. You receive payment when we deliver.</div>
+      <button class="sbtn" id="list-btn" onclick="listItem()">
+        <span id="list-btn-text">📋 List This Item</span>
+        <span id="list-sp" style="display:none;"><span class="spin"></span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ TRACTOR SCREEN ═══════════════════════ -->
+<div id="tractor-screen" class="screen" style="display:none;">
+  <div class="topbar" style="background:#92400e;">
+    <div class="tb-inner">
+      <div class="tb-brand">
+        <span style="font-size:1.3rem;">🚜</span>
+        <div><div class="tb-name">Tractor Lagbe</div><div class="tb-sub">Hire or List a Tractor</div></div>
+      </div>
+      <button class="back-btn" onclick="goHome()">⬅ Home</button>
+    </div>
+    <div class="tabs">
+      <button class="tbtn active tractor-tab" onclick="showPanel('t','find')" id="ttab-find">🔍 Find Tractor</button>
+      <button class="tbtn tractor-tab" onclick="showPanel('t','owner')" id="ttab-owner">🚜 I'm an Owner</button>
+    </div>
+  </div>
+
+  <!-- FIND TRACTOR -->
+  <div class="panel active" id="tpanel-find">
+    <div class="stitle">Available Tractors</div>
+    <div class="ibox blue">📍 Tractors available in your local area. Call directly to negotiate and hire.</div>
+
+    <div id="tractor-skeleton" style="display:block;">
+      <div class="sk" style="height:200px;margin-bottom:.75rem;border-radius:15px;"></div>
+      <div class="sk" style="height:200px;border-radius:15px;"></div>
+    </div>
+    <div id="tractor-list" style="display:none;"></div>
+    <div id="tractor-empty" class="empty" style="display:none;"><div class="ei">🚜</div><p>No tractors listed yet.</p></div>
+  </div>
+
+  <!-- TRACTOR OWNER REGISTRATION -->
+  <div class="panel" id="tpanel-owner">
+    <div class="stitle">List Your Tractor</div>
+    <div class="chips">
+      <div class="chip">🚜 Free Listing</div>
+      <div class="chip">📞 Direct Calls</div>
+      <div class="chip">🌾 Earn More</div>
+    </div>
+    <div class="ibox amber">📷 Upload a real photo of your tractor so farmers trust you. All info must be accurate.</div>
+
+    <div class="fg"><label>Owner Name *</label><input id="t-name" type="text" placeholder="e.g. Karim Mia"/></div>
+    <div class="fg"><label>Contact Number *</label><input id="t-phone" type="tel" placeholder="01XXXXXXXXX"/></div>
+    <div class="fg"><label>Location / Village *</label><input id="t-location" type="text" placeholder="e.g. Daudkandi, Comilla"/></div>
+    <div class="fg"><label>Tractor Type *</label>
+      <select id="t-type">
+        <option value="">— Select type —</option>
+        <option>Power Tiller (ট্রাক্টর)</option>
+        <option>4-Wheel Tractor</option>
+        <option>Mini Tractor</option>
+        <option>Combined Harvester</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.65rem;">
+      <div class="fg"><label>Price per Bigha (৳) *</label><input id="t-price" type="number" placeholder="e.g. 800" min="1"/></div>
+      <div class="fg"><label>Price per Hour (৳)</label><input id="t-hourly" type="number" placeholder="e.g. 300" min="0"/></div>
+    </div>
+    <div class="fg"><label>Tractor Photo *</label><input id="t-photo" type="file" accept="image/*" onchange="previewTractorPhoto(this)"/></div>
+    <div id="t-photo-preview" style="display:none;margin-bottom:.85rem;"><img id="t-preview-img" style="width:100%;max-height:200px;object-fit:cover;border-radius:12px;border:2px solid #fde68a;"/></div>
+    <div class="fg"><label>Additional Info <span style="font-weight:400;color:var(--tm);">(optional)</span></label><textarea id="t-info" rows="2" placeholder="e.g. Available mornings only, includes operator..."></textarea></div>
+
+    <div class="ibox green">📋 By listing, you agree to accurate info. False listings will be removed. <span style="text-decoration:underline;cursor:pointer;" onclick="openLegal('terms')">See Terms</span>.</div>
+    <button class="sbtn tractor-btn" id="t-list-btn" onclick="listTractor()">
+      <span id="t-list-text">🚜 List My Tractor</span>
+      <span id="t-list-sp" style="display:none;"><span class="spin"></span></span>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════ LEGAL SCREEN ═════════════════════════ -->
+<div id="legal-screen" class="screen" style="display:none;">
+  <div class="topbar">
+    <div class="tb-inner">
+      <div class="tb-brand">
+        <span style="font-size:1.3rem;">📋</span>
+        <div><div class="tb-name">Legal Documents</div><div class="tb-sub">Khan Veg Farm</div></div>
+      </div>
+      <button class="back-btn" onclick="goHome()">⬅ Home</button>
+    </div>
+  </div>
+  <div class="legal-content">
+    <div class="legal-tabs">
+      <button class="ltab active" onclick="showLegal('terms')" id="ltab-terms">Terms</button>
+      <button class="ltab" onclick="showLegal('privacy')" id="ltab-privacy">Privacy</button>
+      <button class="ltab" onclick="showLegal('disclaimer')" id="ltab-disclaimer">Disclaimer</button>
+      <button class="ltab" onclick="showLegal('refund')" id="ltab-refund">Refund</button>
+    </div>
+
+    <!-- TERMS -->
+    <div id="legal-terms" class="legal-section">
+      <h2>Terms of Use</h2>
+      <p><strong>Last updated: January 2025 &nbsp;|&nbsp; Khan Veg Farm, Bangladesh</strong></p>
+      <p>By accessing or using the Khan Veg Farm platform ("Platform"), you agree to be bound by these Terms of Use. If you do not agree, please do not use this Platform.</p>
+      <h2>1. Platform Role</h2>
+      <p>Khan Veg Farm is a <strong>marketplace facilitator</strong> only. We connect buyers and sellers of fresh produce and agricultural services. We are not a party to any transaction between users. All agreements, deals, and exchanges are solely between the buyer and seller.</p>
+      <h2>2. User Responsibility</h2>
+      <ul>
+        <li>All users must provide accurate, truthful information when registering or listing.</li>
+        <li>Sellers are solely responsible for the quality, freshness, legality, and accuracy of their listings.</li>
+        <li>Buyers are responsible for checking the condition of goods <strong>at the time of delivery</strong> before making payment. Once payment is made, Khan Veg Farm accepts no responsibility for disputes about quality.</li>
+        <li>Khan Veg Farm reserves the right to remove any listing or user account at any time, without notice or reason, if we believe it violates these terms or harms the community.</li>
+      </ul>
+      <h2>3. Prohibited Conduct</h2>
+      <ul>
+        <li>Listing fraudulent, fake, or misrepresented produce or services.</li>
+        <li>Harassing, threatening, or scamming other users.</li>
+        <li>Using the platform for any illegal activity under Bangladesh law.</li>
+        <li>Posting false reviews or report abuse.</li>
+      </ul>
+      <h2>4. Reporting & Enforcement</h2>
+      <p>Users may report suspicious or abusive listings using the Report button. Khan Veg Farm will review reports and may remove listings or ban users. We are not obligated to act on every report or to notify the reported party.</p>
+      <h2>5. Platform Rights</h2>
+      <p>Khan Veg Farm reserves the right to: modify, suspend, or shut down the Platform at any time; change these Terms at any time without prior notice; use platform data (anonymised or aggregated) for business improvement, analytics, or marketing purposes, within the limits of applicable law.</p>
+      <h2>6. Governing Law</h2>
+      <p>These Terms are governed by the laws of the People's Republic of Bangladesh. Any disputes shall be resolved in the courts of Bangladesh.</p>
+    </div>
+
+    <!-- PRIVACY -->
+    <div id="legal-privacy" class="legal-section" style="display:none;">
+      <h2>Privacy Policy</h2>
+      <p><strong>Last updated: January 2025</strong></p>
+      <p>We take your privacy seriously. This policy explains what data we collect and how we use it.</p>
+      <h2>What We Collect</h2>
+      <ul>
+        <li><strong>Name, phone number, and address</strong> — provided when placing orders or registering.</li>
+        <li><strong>Listing data</strong> — produce name, price, quantity submitted by sellers.</li>
+        <li><strong>Device data</strong> — browser type, approximate location (if permitted), page usage.</li>
+      </ul>
+      <h2>How We Use It</h2>
+      <ul>
+        <li>To process and deliver orders.</li>
+        <li>To contact you regarding your order or account.</li>
+        <li>To display your listings to buyers.</li>
+        <li>To improve the platform through analytics.</li>
+        <li>Khan Veg Farm <strong>will not sell</strong> your personal data to third parties.</li>
+      </ul>
+      <h2>Data Storage</h2>
+      <p>Data is stored in Google Sheets operated by Khan Veg Farm. We apply reasonable security measures, but cannot guarantee absolute security. By using the Platform, you accept this risk.</p>
+      <h2>Your Rights</h2>
+      <p>You may request deletion of your data by contacting us. We will fulfil reasonable requests within 30 days.</p>
+      <h2>Cookies & Local Storage</h2>
+      <p>We use browser localStorage to remember your cart and session. No tracking cookies are used.</p>
+    </div>
+
+    <!-- DISCLAIMER -->
+    <div id="legal-disclaimer" class="legal-section" style="display:none;">
+      <h2>Disclaimer & Limitation of Liability</h2>
+      <p><strong>Please read carefully. This section limits our legal responsibility.</strong></p>
+      <h2>No Quality Guarantee</h2>
+      <p>Khan Veg Farm does <strong>not inspect, certify, or guarantee</strong> the quality, freshness, weight, or safety of any produce listed on the Platform. All produce listings are created solely by sellers. Buyers must inspect goods <strong>at the point of delivery</strong> before paying. Khan Veg Farm is not liable for any loss, illness, or damage resulting from produce purchased through the Platform.</p>
+      <h2>No Transaction Liability</h2>
+      <p>Khan Veg Farm is not a party to any transaction. We are not responsible for failed deliveries, disputes between buyers and sellers, incorrect pricing, or non-payment. All such matters are between the buyer and seller directly.</p>
+      <h2>Tractor Services</h2>
+      <p>Tractor listings are provided by independent owners. Khan Veg Farm does not own, operate, or supervise any tractor or agricultural machinery. We are not liable for any accident, damage, loss, or injury arising from the use of any tractor hired through this Platform.</p>
+      <h2>No Consequential Liability</h2>
+      <p>To the maximum extent permitted by Bangladesh law, Khan Veg Farm, its owners, operators, and agents shall not be liable for any direct, indirect, incidental, or consequential damages arising from use of this Platform.</p>
+      <h2>Platform Availability</h2>
+      <p>We do not guarantee the Platform will be available at all times. We may take it offline for maintenance or any other reason without notice.</p>
+    </div>
+
+    <!-- REFUND -->
+    <div id="legal-refund" class="legal-section" style="display:none;">
+      <h2>Refund & Cancellation Policy</h2>
+      <h2>Cancellations</h2>
+      <ul>
+        <li>Orders may be cancelled by calling us before the delivery is dispatched.</li>
+        <li>Once a delivery is dispatched, cancellations are at the seller's discretion.</li>
+      </ul>
+      <h2>Refunds</h2>
+      <p>Since all payments are <strong>Cash on Delivery</strong>, no upfront money is taken. If you are dissatisfied with the produce at delivery, you may:</p>
+      <ul>
+        <li><strong>Refuse the delivery</strong> and not pay — this is your right.</li>
+        <li>Accept partial delivery for items that are acceptable.</li>
+      </ul>
+      <p>Once payment is made and delivery is accepted, Khan Veg Farm does not offer refunds. Disputes must be resolved directly with the seller.</p>
+      <h2>Delivery Charges</h2>
+      <p>If a delivery charge was agreed and the buyer refuses delivery without valid reason, the seller or Khan Veg Farm may retain the right to charge a failed-delivery fee at their discretion.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ REPORT MODAL ══════════════════════════ -->
+<div id="report-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="stitle" style="font-size:1.1rem;margin-bottom:.6rem;">🚩 Report a Listing</div>
+    <div class="ibox red" style="font-size:.76rem;">Your report is anonymous. We review all reports and take action against misuse.</div>
+    <input type="hidden" id="report-item-id"/>
+    <div class="fg"><label>What's wrong? *</label>
+      <select id="report-reason">
+        <option value="">— Select reason —</option>
+        <option>Fake or misleading listing</option>
+        <option>Wrong price / quantity</option>
+        <option>Poor / rotten produce</option>
+        <option>Scam or fraud attempt</option>
+        <option>Harassment</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="fg"><label>Additional details <span style="font-weight:400;color:var(--tm);">(optional)</span></label><textarea id="report-detail" rows="2" placeholder="Describe the problem..."></textarea></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.65rem;">
+      <button class="sbtn" style="background:#eee;color:#333;" onclick="closeReport()">Cancel</button>
+      <button class="sbtn red" id="report-submit-btn" onclick="submitReport()">
+        <span id="report-btn-text">Submit Report</span>
+        <span id="report-spinner" style="display:none;"><span class="spin"></span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ── CONFIG ────────────────────────────────────────────────
+// 🔧 Replace with your deployed Google Apps Script URL
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxMWlA00K3J7paAvT7p520MtooMKhhtGk0SanmQSeX4Vrdt0oYsPK-RwTdMe5q4Igs8/exec";
+
+// ── STATE ─────────────────────────────────────────────────
+let cart       = JSON.parse(localStorage.getItem('kvf_cart')     ||'[]');
+let produce    = [];
+let seller     = JSON.parse(localStorage.getItem('kvf_seller')   ||'null');
+let myListings = JSON.parse(localStorage.getItem('kvf_listings') ||'[]');
+let tractors   = [];
+
+// ── UTILS ─────────────────────────────────────────────────
+function toast(msg,ms=2400){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),ms);
+}
+function uid(){return 'KVF-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,5).toUpperCase();}
+function esc(s){return String(s||'').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmtDate(d){try{return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});}catch{return d;}}
+function saveCart(){localStorage.setItem('kvf_cart',JSON.stringify(cart));updateBadge();}
+function updateBadge(){
+  const b=document.getElementById('cart-badge');if(!b)return;
+  const n=cart.reduce((s,i)=>s+i.qty,0);b.textContent=n;b.style.display=n>0?'inline':'none';
+}
+async function post(payload){
+  try{await fetch(GAS_URL,{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'text/plain'}});}catch(e){}
+}
+
+// ── NAVIGATION ────────────────────────────────────────────
+const SCREENS = ['buyer-screen','seller-screen','tractor-screen','legal-screen'];
+
+function collapseLanding(modeLabel){
+  const land = document.getElementById('landing');
+  land.classList.add('collapsed');
+  document.getElementById('mini-mode-label').textContent = modeLabel;
+}
+
+function expandLanding(){
+  const land = document.getElementById('landing');
+  land.classList.remove('collapsed');
+}
+
+function goScreen(id, modeLabel){
+  // Hide all sub-screens
+  SCREENS.forEach(s=>{
+    const el=document.getElementById(s);
+    if(el) el.style.display='none';
+  });
+  // Show target
+  const target = document.getElementById(id);
+  if(target){
+    target.style.display='block';
+    target.classList.remove('slide-in');
+    // force reflow then add animation
+    void target.offsetWidth;
+    target.classList.add('slide-in');
+    // Smooth scroll past the collapsed landing
+    setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),50);
+  }
+  collapseLanding(modeLabel||id);
+}
+
+function goHome(){
+  // Hide all sub-screens
+  SCREENS.forEach(s=>{
+    const el=document.getElementById(s);
+    if(el) el.style.display='none';
+  });
+  expandLanding();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function enterAs(role){
+  if(role==='buyer'){
+    goScreen('buyer-screen','🛒 Buying');
+    loadProduce();updateBadge();
+  } else {
+    goScreen('seller-screen','🌾 Selling');
+    if(seller)restoreSellerSession();
+  }
+}
+function showPanel(ns,name){
+  const prefix=ns==='b'?'bpanel':ns==='s'?'spanel':'tpanel';
+  const tabPrefix=ns==='b'?'btab':ns==='s'?'stab':'ttab';
+  document.querySelectorAll(`[id^="${prefix}-"]`).forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll(`[id^="${tabPrefix}-"]`).forEach(b=>b.classList.remove('active'));
+  const p=document.getElementById(`${prefix}-${name}`);
+  const tb=document.getElementById(`${tabPrefix}-${name}`);
+  if(p)p.classList.add('active');
+  if(tb)tb.classList.add('active');
+  if(ns==='b'&&name==='cart')renderCart();
+  if(ns==='s'&&name==='list')renderMyListings();
+  if(ns==='t'&&name==='find')loadTractors();
+}
+
+// ── DELIVERY COST CALCULATOR ──────────────────────────────
+function calcDelivery(){
+  const km=parseFloat(document.getElementById('dlv-km').value)||0;
+  const kg=parseFloat(document.getElementById('dlv-kg').value)||0;
+  const el=document.getElementById('dlv-estimate');
+  if(!km||!kg){el.style.display='none';return;}
+  // Tiered pricing: base ৳100 up to 3km/50kg, +৳50 per extra 2km, +৳50 per extra 100kg
+  let cost=100;
+  if(km>3) cost+=Math.ceil((km-3)/2)*50;
+  if(kg>50) cost+=Math.ceil((kg-50)/100)*50;
+  // Cap at ৳400
+  cost=Math.min(cost,400);
+  el.style.display='block';
+  el.innerHTML=`🚐 Estimated: <strong>৳${cost}</strong> &nbsp;(${km}km · ${kg}kg)`;
+}
+
+// ── LOAD PRODUCE ──────────────────────────────────────────
+async function loadProduce(){
+  const grid=document.getElementById('produce-grid');
+  const sk=document.getElementById('skeleton-grid');
+  const empty=document.getElementById('produce-empty');
+  if(!grid)return;
+  grid.style.display='none';empty.style.display='none';sk.style.display='grid';
+  try{
+    const res=await fetch(GAS_URL+'?action=getProduce');
+    const data=await res.json();
+    produce=data.produce||[];
+  }catch(e){produce=demoData();}
+  sk.style.display='none';
+  if(produce.length===0){empty.style.display='block';return;}
+  grid.innerHTML=produce.map(buildCard).join('');
+  grid.style.display='grid';
+}
+
+function demoData(){
+  return [
+    {id:'1',name:'Red Tomato',emoji:'🍅',price:55,qty:80,harvest:'2025-01-20',farm:'Khan Family Farm',unit:'kg',category:'Vegetables',deliveryType:'platform'},
+    {id:'2',name:'Spinach',emoji:'🥬',price:30,qty:40,harvest:'2025-01-19',farm:'Rahim Agro',unit:'kg',category:'Vegetables',deliveryType:'self',dlvCost:40},
+    {id:'3',name:'Potato',emoji:'🥔',price:28,qty:120,harvest:'2025-01-18',farm:'Green Valley',unit:'kg',category:'Vegetables',deliveryType:'platform'},
+    {id:'4',name:'Green Chilli',emoji:'🌶️',price:90,qty:20,harvest:'2025-01-20',farm:'Khan Family Farm',unit:'kg',category:'Vegetables',deliveryType:'platform'},
+    {id:'5',name:'Hilsa Fish',emoji:'🐟',price:850,qty:15,harvest:'2025-01-20',farm:'River Fresh',unit:'kg',category:'Fish',deliveryType:'self',dlvCost:100},
+    {id:'6',name:'Fresh Mango',emoji:'🥭',price:120,qty:50,harvest:'2025-01-19',farm:'Rahim Agro',unit:'kg',category:'Fruits',deliveryType:'both',dlvCost:50},
+  ];
+}
+
+function buildCard(p){
+  const inCart=cart.some(c=>c.id===p.id);
+  const dlvTag=p.deliveryType==='self'?`<span class="tag tag-blue">🚐 Seller delivers · ৳${p.dlvCost||0}</span>`
+    :p.deliveryType==='both'?`<span class="tag tag-blue">🚐 Seller or KVF delivery</span>`
+    :`<span class="tag tag-green">🚐 KVF Delivery</span>`;
+  return `<div class="pcard">
+    <div class="pc-em">${p.emoji||'🥦'}</div>
+    <div class="pc-body">
+      <div class="pc-name">${esc(p.name)}</div>
+      <div class="pc-seller">🌾 ${esc(p.farm)}</div>
+      <div style="display:flex;align-items:baseline;gap:.2rem;">
+        <div class="pc-price">৳${p.price}</div><div class="pc-per">/${p.unit||'kg'}</div>
+      </div>
+      <div class="pc-qty">📦 ${p.qty} ${p.unit||'kg'}</div>
+      <div class="tag tag-green" style="margin-top:.1rem;">🗓 ${fmtDate(p.harvest)}</div><br/>
+      ${dlvTag}
+      <div class="tag tag-amber" style="margin-top:.15rem;">💵 COD</div>
+      <button class="add-btn ${inCart?'in-cart':''}" onclick="toggleCart('${p.id}',this)" id="btn-${p.id}">
+        ${inCart?'✅ In Cart':'+ Add to Cart'}
+      </button>
+      <button class="report-link" onclick="openReport('${p.id}','${esc(p.name)}')">🚩 Report this listing</button>
+    </div>
+  </div>`;
+}
+
+// ── CART ──────────────────────────────────────────────────
+function toggleCart(id,btn){
+  const item=produce.find(p=>p.id===id);if(!item)return;
+  const idx=cart.findIndex(c=>c.id===id);
+  if(idx===-1){
+    cart.push({id:item.id,name:item.name,emoji:item.emoji||'🥦',price:item.price,qty:1,unit:item.unit||'kg'});
+    toast(`${item.emoji||'🥦'} ${item.name} added!`);
+    if(btn){btn.textContent='✅ In Cart';btn.classList.add('in-cart');}
+  }else{
+    cart.splice(idx,1);toast(`${item.name} removed`);
+    if(btn){btn.textContent='+ Add to Cart';btn.classList.remove('in-cart');}
+  }
+  saveCart();
+}
+function changeQty(id,d){
+  const i=cart.findIndex(c=>c.id===id);if(i===-1)return;
+  cart[i].qty=Math.max(1,cart[i].qty+d);saveCart();renderCart();
+}
+function removeItem(id){
+  cart=cart.filter(c=>c.id!==id);saveCart();renderCart();
+  const b=document.getElementById('btn-'+id);
+  if(b){b.textContent='+ Add to Cart';b.classList.remove('in-cart');}
+}
+function renderCart(){
+  const empty=document.getElementById('cart-empty');
+  const content=document.getElementById('cart-content');
+  const success=document.getElementById('success-screen');
+  const fw=document.getElementById('checkout-wrap');
+  if(!empty)return;
+  if(success.classList.contains('show'))return;
+  if(cart.length===0){
+    empty.style.display='flex';empty.style.flexDirection='column';empty.style.alignItems='center';
+    content.style.display='none';
+  }else{
+    empty.style.display='none';content.style.display='block';if(fw)fw.style.display='block';
+  }
+  document.getElementById('cart-items-list').innerHTML=cart.map(item=>`
+    <div class="ci">
+      <div class="ci-em">${item.emoji}</div>
+      <div class="ci-name">${esc(item.name)}<br/><span style="font-size:.68rem;color:var(--tm);">৳${item.price}/${item.unit||'kg'}</span></div>
+      <div class="qctrl">
+        <button class="qbtn" onclick="changeQty('${item.id}',-1)">−</button>
+        <div class="qnum">${item.qty}</div>
+        <button class="qbtn" onclick="changeQty('${item.id}',1)">+</button>
+      </div>
+      <div class="ci-pr">৳${item.price*item.qty}</div>
+      <button onclick="removeItem('${item.id}')" style="background:none;border:none;color:#ccc;font-size:.9rem;cursor:pointer;padding:.16rem;">✕</button>
+    </div>`).join('');
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cart-subtotal').textContent='৳'+sub;
+}
+
+// ── PLACE ORDER ───────────────────────────────────────────
+async function placeOrder(){
+  const name=document.getElementById('c-name').value.trim();
+  const phone=document.getElementById('c-phone').value.trim();
+  const address=document.getElementById('c-address').value.trim();
+  const slot=document.getElementById('c-slot').value;
+  const note=document.getElementById('c-note').value.trim();
+  const dlvKm=document.getElementById('dlv-km').value;
+  const dlvKg=document.getElementById('dlv-kg').value;
+  if(!name)return toast('⚠️ Please enter your name');
+  if(!phone||!/^01[3-9]\d{8}$/.test(phone))return toast('⚠️ Enter a valid BD phone number');
+  if(!address)return toast('⚠️ Please enter your address');
+  if(!slot)return toast('⚠️ Please select a delivery slot');
+  if(cart.length===0)return toast('⚠️ Your cart is empty');
+  const orderRef=uid();
+  const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const payload={action:'placeOrder',orderRef,name,phone,address,slot,note,subtotal,
+    dlvKm,dlvKg,items:cart.map(i=>`${i.name} x${i.qty}${i.unit||'kg'}`).join(', '),
+    timestamp:new Date().toLocaleString('en-BD',{timeZone:'Asia/Dhaka'})};
+  const btn=document.getElementById('place-order-btn');
+  btn.disabled=true;
+  document.getElementById('order-btn-text').style.display='none';
+  document.getElementById('order-spinner').style.display='inline';
+  await post(payload);
+  document.getElementById('order-ref').textContent=orderRef;
+  document.getElementById('checkout-wrap').style.display='none';
+  document.getElementById('cart-panel-box').style.display='none';
+  document.querySelector('.sbox')&&(document.querySelector('.sbox').style.display='none');
+  document.querySelectorAll('#bpanel-cart .stitle').forEach(el=>el.style.display='none');
+  document.getElementById('success-screen').classList.add('show');
+  btn.disabled=false;
+  document.getElementById('order-btn-text').style.display='';
+  document.getElementById('order-spinner').style.display='none';
+}
+function resetOrder(){
+  cart=[];saveCart();
+  document.getElementById('success-screen').classList.remove('show');
+  document.getElementById('cart-panel-box').style.display='';
+  document.querySelector('.sbox')&&(document.querySelector('.sbox').style.display='');
+  document.querySelectorAll('#bpanel-cart .stitle').forEach(el=>el.style.display='');
+  ['c-name','c-phone','c-address','c-note','dlv-km','dlv-kg'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('c-slot').value='';
+  document.getElementById('dlv-estimate').style.display='none';
+  showPanel('b','market');
+}
+
+// ── SELLER ────────────────────────────────────────────────
+async function registerSeller(){
+  const phone=document.getElementById('s-phone').value.trim();
+  const sname=document.getElementById('s-sname').value.trim();
+  const shop=document.getElementById('s-shop').value.trim();
+  if(!phone||!/^01[3-9]\d{8}$/.test(phone))return toast('⚠️ Enter a valid BD phone number');
+  if(!sname)return toast('⚠️ Please enter your name');
+  if(!shop)return toast('⚠️ Please enter your farm/shop name');
+  const btn=document.getElementById('seller-reg-btn');btn.disabled=true;
+  document.getElementById('sreg-text').style.display='none';
+  document.getElementById('sreg-sp').style.display='inline';
+  await post({action:'registerSeller',phone,name:sname,shop,timestamp:new Date().toLocaleString('en-BD',{timeZone:'Asia/Dhaka'})});
+  seller={phone,name:sname,shop};
+  localStorage.setItem('kvf_seller',JSON.stringify(seller));
+  btn.disabled=false;
+  document.getElementById('sreg-text').style.display='';
+  document.getElementById('sreg-sp').style.display='none';
+  restoreSellerSession();
+}
+function restoreSellerSession(){
+  document.getElementById('seller-gate').style.display='none';
+  document.getElementById('seller-dashboard').style.display='block';
+  document.getElementById('seller-tabs').style.display='flex';
+  document.getElementById('seller-tag').textContent='👋 '+seller.name;
+  document.getElementById('f-harvest').valueAsDate=new Date();
+  renderMyListings();
+}
+function toggleSellerDelivery(){
+  const val=document.getElementById('f-delivery-type').value;
+  document.getElementById('self-delivery-cost').style.display=(val==='self'||val==='both')?'block':'none';
+}
+async function listItem(){
+  const name=document.getElementById('f-produce').value.trim();
+  const cat=document.getElementById('f-category').value;
+  const emoji=document.getElementById('f-emoji').value.trim()||'🥦';
+  const price=document.getElementById('f-price').value.trim();
+  const unit=document.getElementById('f-unit').value;
+  const qty=document.getElementById('f-qty').value.trim();
+  const harvest=document.getElementById('f-harvest').value;
+  const desc=document.getElementById('f-desc').value.trim();
+  const deliveryType=document.getElementById('f-delivery-type').value;
+  const dlvCost=document.getElementById('f-dlv-cost').value||0;
+  if(!name)return toast('⚠️ Enter item name');
+  if(!cat)return toast('⚠️ Select a category');
+  if(!price)return toast('⚠️ Enter price');
+  if(!qty)return toast('⚠️ Enter quantity');
+  if(!harvest)return toast('⚠️ Select available date');
+  const newItem={id:uid(),name,category:cat,emoji,price:Number(price),unit,qty:Number(qty),harvest,
+    farm:seller.shop,desc,deliveryType,dlvCost:Number(dlvCost),
+    sellerPhone:seller.phone,sellerName:seller.name,
+    timestamp:new Date().toLocaleString('en-BD',{timeZone:'Asia/Dhaka'})};
+  const btn=document.getElementById('list-btn');btn.disabled=true;
+  document.getElementById('list-btn-text').style.display='none';
+  document.getElementById('list-sp').style.display='inline';
+  await post({action:'addProduce',...newItem});
+  myListings.unshift(newItem);
+  localStorage.setItem('kvf_listings',JSON.stringify(myListings));
+  toast('🎉 Item listed!',3000);
+  ['f-produce','f-emoji','f-price','f-qty','f-desc','f-dlv-cost'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('f-category').value='';
+  document.getElementById('f-delivery-type').value='platform';
+  document.getElementById('self-delivery-cost').style.display='none';
+  document.getElementById('f-harvest').valueAsDate=new Date();
+  btn.disabled=false;
+  document.getElementById('list-btn-text').style.display='';
+  document.getElementById('list-sp').style.display='none';
+  showPanel('s','list');
+}
+function renderMyListings(){
+  const list=document.getElementById('my-listings-list');
+  const empty=document.getElementById('my-listings-empty');
+  if(!list)return;
+  if(myListings.length===0){list.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  list.innerHTML=myListings.map(item=>`
+    <div class="mlcard">
+      <div class="ml-em">${item.emoji}</div>
+      <div class="ml-info">
+        <div class="ml-name">${esc(item.name)}</div>
+        <div class="ml-meta">${esc(item.category)} · ${item.qty} ${item.unit} · 🗓 ${fmtDate(item.harvest)}</div>
+        ${item.desc?`<div class="ml-meta" style="font-style:italic;">"${esc(item.desc)}"</div>`:''}
+        <div class="ml-meta">🚐 ${item.deliveryType==='self'?'Seller delivery · ৳'+item.dlvCost:item.deliveryType==='both'?'Both options':'KVF delivery'}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0;">
+        <div class="ml-pr">৳${item.price}/${item.unit}</div>
+        <button class="delbtn" onclick="removeListing('${item.id}')">Remove</button>
+      </div>
+    </div>`).join('');
+}
+function removeListing(id){
+  myListings=myListings.filter(i=>i.id!==id);
+  localStorage.setItem('kvf_listings',JSON.stringify(myListings));
+  renderMyListings();toast('🗑 Listing removed');
+}
+
+// ── TRACTOR ───────────────────────────────────────────────
+async function loadTractors(){
+  const list=document.getElementById('tractor-list');
+  const sk=document.getElementById('tractor-skeleton');
+  const empty=document.getElementById('tractor-empty');
+  if(!list)return;
+  list.style.display='none';empty.style.display='none';sk.style.display='block';
+  try{
+    const res=await fetch(GAS_URL+'?action=getTractors');
+    const data=await res.json();
+    tractors=data.tractors||[];
+  }catch(e){tractors=demoTractors();}
+  sk.style.display='none';
+  if(tractors.length===0){empty.style.display='block';return;}
+  list.innerHTML=tractors.map(buildTractorCard).join('');
+  list.style.display='block';
+}
+function demoTractors(){
+  return [
+    {id:'t1',name:'Karim Mia',phone:'01700000011',location:'Daudkandi, Comilla',type:'Power Tiller',pricePerBigha:800,hourly:300,info:'Available 7am-5pm, includes operator',emoji:'🚜'},
+    {id:'t2',name:'Jalal Bhai',phone:'01800000022',location:'Meghna, Comilla',type:'4-Wheel Tractor',pricePerBigha:1200,hourly:500,info:'Large capacity, harvesting available',emoji:'🚜'},
+  ];
+}
+function buildTractorCard(t){
+  return `<div class="tcard">
+    <div class="tcard-img" style="font-size:5rem;background:var(--tractor-bg);display:flex;align-items:center;justify-content:center;">🚜</div>
+    <div class="tcard-body">
+      <div class="tcard-name">${esc(t.name)}</div>
+      <div class="tcard-meta">📍 ${esc(t.location)} &nbsp;|&nbsp; 🚜 ${esc(t.type)}</div>
+      <div style="margin:.3rem 0;">
+        <span class="tcard-price">৳${t.pricePerBigha}/বিঘা</span>
+        ${t.hourly?`<span style="font-size:.8rem;color:var(--tm);"> · ৳${t.hourly}/ঘণ্টা</span>`:''}
+      </div>
+      ${t.info?`<div class="tcard-meta" style="font-style:italic;">"${esc(t.info)}"</div>`:''}
+      <a href="tel:${esc(t.phone)}" class="call-btn" style="display:block;text-align:center;text-decoration:none;">📞 Call: ${esc(t.phone)}</a>
+    </div>
+  </div>`;
+}
+function previewTractorPhoto(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    document.getElementById('t-preview-img').src=e.target.result;
+    document.getElementById('t-photo-preview').style.display='block';
+  };
+  reader.readAsDataURL(file);
+}
+async function listTractor(){
+  const name=document.getElementById('t-name').value.trim();
+  const phone=document.getElementById('t-phone').value.trim();
+  const location=document.getElementById('t-location').value.trim();
+  const type=document.getElementById('t-type').value;
+  const price=document.getElementById('t-price').value.trim();
+  const hourly=document.getElementById('t-hourly').value.trim();
+  const info=document.getElementById('t-info').value.trim();
+  const photoFile=document.getElementById('t-photo').files[0];
+  if(!name)return toast('⚠️ Enter your name');
+  if(!phone||!/^01[3-9]\d{8}$/.test(phone))return toast('⚠️ Valid phone required');
+  if(!location)return toast('⚠️ Enter your location');
+  if(!type)return toast('⚠️ Select tractor type');
+  if(!price)return toast('⚠️ Enter price per bigha');
+  if(!photoFile)return toast('⚠️ Please upload a tractor photo');
+  const btn=document.getElementById('t-list-btn');btn.disabled=true;
+  document.getElementById('t-list-text').style.display='none';
+  document.getElementById('t-list-sp').style.display='inline';
+  // Convert photo to base64
+  const photoB64=await new Promise(res=>{
+    const r=new FileReader();r.onload=e=>res(e.target.result.split(',')[1]);r.readAsDataURL(photoFile);
+  });
+  await post({action:'addTractor',name,phone,location,type,pricePerBigha:Number(price),hourly:Number(hourly)||0,info,photoB64,
+    timestamp:new Date().toLocaleString('en-BD',{timeZone:'Asia/Dhaka'})});
+  toast('🎉 Tractor listed! We will review and publish.',3500);
+  ['t-name','t-phone','t-location','t-price','t-hourly','t-info'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('t-type').value='';
+  document.getElementById('t-photo-preview').style.display='none';
+  btn.disabled=false;
+  document.getElementById('t-list-text').style.display='';
+  document.getElementById('t-list-sp').style.display='none';
+}
+
+// ── REPORT ────────────────────────────────────────────────
+function openReport(id,name){
+  document.getElementById('report-item-id').value=id;
+  document.getElementById('report-modal').classList.add('open');
+}
+function closeReport(){
+  document.getElementById('report-modal').classList.remove('open');
+  document.getElementById('report-reason').value='';
+  document.getElementById('report-detail').value='';
+}
+async function submitReport(){
+  const reason=document.getElementById('report-reason').value;
+  const detail=document.getElementById('report-detail').value.trim();
+  const itemId=document.getElementById('report-item-id').value;
+  if(!reason)return toast('⚠️ Please select a reason');
+  const btn=document.getElementById('report-submit-btn');btn.disabled=true;
+  document.getElementById('report-btn-text').style.display='none';
+  document.getElementById('report-spinner').style.display='inline';
+  await post({action:'submitReport',itemId,reason,detail,timestamp:new Date().toLocaleString('en-BD',{timeZone:'Asia/Dhaka'})});
+  btn.disabled=false;
+  document.getElementById('report-btn-text').style.display='';
+  document.getElementById('report-spinner').style.display='none';
+  closeReport();
+  toast('🚩 Report submitted. Thank you!',3000);
+}
+
+// ── LEGAL ─────────────────────────────────────────────────
+function openLegal(tab){
+  goScreen('legal-screen','📋 Legal');
+  showLegal(tab);
+}
+function showLegal(tab){
+  document.querySelectorAll('.legal-section').forEach(s=>s.style.display='none');
+  document.querySelectorAll('.ltab').forEach(b=>b.classList.remove('active'));
+  const el=document.getElementById('legal-'+tab);if(el)el.style.display='block';
+  const tb=document.getElementById('ltab-'+tab);if(tb)tb.classList.add('active');
+}
+
+// ── INIT ──────────────────────────────────────────────────
+updateBadge();
+if(seller){
+  document.getElementById('s-phone').value=seller.phone;
+  document.getElementById('s-sname').value=seller.name;
+  document.getElementById('s-shop').value=seller.shop;
+}
+// close report modal on backdrop click
+document.getElementById('report-modal').addEventListener('click',function(e){
+  if(e.target===this)closeReport();
+});
+</script>
+</body>
+</html>
